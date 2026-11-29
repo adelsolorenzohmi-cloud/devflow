@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import AuthProvider from '@/components/providers/AuthProvider';
 import Navbar from '@/components/common/Navbar';
 import './globals.css';
 
@@ -13,10 +14,30 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const SITE_NAME = 'DevFlow';
+const SITE_DESCRIPTION =
+  'Lightweight full-stack task and sprint management app for small developer teams.';
+
 export const metadata: Metadata = {
-  title: 'DevFlow — Task & Sprint Tracker',
-  description:
-    'Lightweight full-stack task and sprint management app for small developer teams.',
+  metadataBase: new URL('http://localhost:3000'),
+  title: {
+    default: 'DevFlow — Task & Sprint Tracker',
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: 'DevFlow — Task & Sprint Tracker',
+    description: SITE_DESCRIPTION,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'DevFlow — Task & Sprint Tracker',
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -26,8 +47,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
-        <Navbar />
-        <div className="flex flex-1 flex-col">{children}</div>
+        <AuthProvider>
+          <Navbar />
+          <div className="flex flex-1 flex-col">{children}</div>
+        </AuthProvider>
       </body>
     </html>
   );
