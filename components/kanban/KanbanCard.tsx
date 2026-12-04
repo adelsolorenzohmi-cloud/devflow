@@ -37,12 +37,12 @@ export default function KanbanCard({ task, onStatusChange, onEdit, onDelete }: K
       }}
       className="cursor-grab rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md active:cursor-grabbing"
     >
-          <div className="flex items-center justify-between gap-2">
-              <Badge tone={PRIORITY_TONES[task.priority]}>{task.priority}</Badge>
-              <Badge tone="blue">
-                  {task.storyPoints} {task.storyPoints === 1 ? 'point' : 'points'}
-              </Badge>
-          </div>
+      <div className="flex items-center justify-between gap-2">
+        <Badge tone={PRIORITY_TONES[task.priority]}>{task.priority}</Badge>
+        <Badge tone="blue">
+          {task.storyPoints} {task.storyPoints === 1 ? 'point' : 'points'}
+        </Badge>
+      </div>
 
       <h3 className="mt-2 text-sm font-semibold break-words text-slate-900">{task.title}</h3>
 
