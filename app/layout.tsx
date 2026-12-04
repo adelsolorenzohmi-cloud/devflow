@@ -18,8 +18,12 @@ const SITE_NAME = 'DevFlow';
 const SITE_DESCRIPTION =
   'Lightweight full-stack task and sprint management app for small developer teams.';
 
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'DevFlow — Task & Sprint Tracker',
     template: `%s | ${SITE_NAME}`,
