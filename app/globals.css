@@ -1,25 +1,34 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * DevFlow design system
+ *
+ * Palette
+ *   Primary:  blue-700 (hover: blue-800)
+ *   Neutral:  slate-50 background, white surfaces, slate-900 headings, slate-600 text
+ *   Success:  emerald    Warning: amber    Danger: rose
+ *
+ * Type scale
+ *   Page title: text-2xl bold    Section title: text-lg bold
+ *   Body: text-sm                Labels and details: text-xs
+ *
+ * Component library: components/ui
+ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
 }
