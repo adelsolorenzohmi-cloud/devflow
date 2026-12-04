@@ -4,6 +4,7 @@ import {
   SAFE_USER_SELECT,
   errorResponse,
   getSessionUser,
+  isStoryPoints,
   isTaskPriority,
   isTaskStatus,
   optionalText,
@@ -70,6 +71,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   if (body.priority !== undefined) {
     if (!isTaskPriority(body.priority)) return errorResponse('Invalid priority', 400);
     data.priority = body.priority;
+  }
+
+  if (body.storyPoints !== undefined) {
+    if (!isStoryPoints(body.storyPoints)) return errorResponse('Invalid story points', 400);
+    data.storyPoints = body.storyPoints;
   }
 
   try {

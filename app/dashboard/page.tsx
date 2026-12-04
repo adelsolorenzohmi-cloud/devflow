@@ -3,6 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import SprintFormModal from '@/components/dashboard/SprintFormModal';
+import VelocityChart from '@/components/dashboard/VelocityChart';
+import GitHubFeed from '@/components/dashboard/GitHubFeed';
+import BoardWorkspace from '@/components/kanban/BoardWorkspace';
 import Alert from '@/components/ui/Alert';
 import Badge, { type BadgeTone } from '@/components/ui/Badge';
 import Button, { buttonClasses } from '@/components/ui/Button';
@@ -152,6 +155,22 @@ export default function DashboardPage() {
           />
         </Card>
       ) : null}
+
+      {!loading ? (
+        <div className="mb-6">
+          <BoardWorkspace
+            key={sprints.map((sprint) => `${sprint.id}-${sprint.name}-${sprint.status}`).join()}
+            embedded
+            initialSprintId={activeSprint?.id ?? 'ALL'}
+            onTasksChanged={reload}
+          />
+        </div>
+      ) : null}
+
+      <div className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {!loading ? <VelocityChart sprints={sprints} /> : null}
+        <GitHubFeed />
+      </div>
 
       <section aria-labelledby="all-sprints-heading">
         <h2 id="all-sprints-heading" className="mb-3 text-lg font-bold text-slate-900">

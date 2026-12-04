@@ -14,6 +14,8 @@ import type {
   UserSummary,
 } from '@/types/devflow';
 
+const STORY_POINT_OPTIONS = [1, 2, 3, 5, 8, 13];
+
 interface TaskFormModalProps {
   /** The task being edited, or null to create a new one. */
   task: TaskItem | null;
@@ -36,6 +38,7 @@ export default function TaskFormModal({
   const [description, setDescription] = useState(task?.description ?? '');
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'Medium');
   const [status, setStatus] = useState<TaskStatus>(task?.status ?? 'TO_DO');
+  const [storyPoints, setStoryPoints] = useState(task?.storyPoints ?? 1);
   const [sprintId, setSprintId] = useState(task ? (task.sprintId ?? '') : defaultSprintId);
   const [assigneeId, setAssigneeId] = useState(task?.assigneeId ?? '');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -60,6 +63,7 @@ export default function TaskFormModal({
           description: description.trim() || null,
           priority,
           status,
+          storyPoints,
           sprintId: sprintId || null,
           assigneeId: assigneeId || null,
         }
@@ -117,6 +121,19 @@ export default function TaskFormModal({
             <option value="IN_PROGRESS">In Progress</option>
             <option value="UNDER_REVIEW">Under Review</option>
             <option value="DONE">Done</option>
+          </SelectField>
+
+          <SelectField
+            id="task-points"
+            label="Story Points"
+            value={storyPoints}
+            onChange={(e) => setStoryPoints(Number(e.target.value))}
+          >
+            {STORY_POINT_OPTIONS.map((points) => (
+              <option key={points} value={points}>
+                {points}
+              </option>
+            ))}
           </SelectField>
 
           <SelectField

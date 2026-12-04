@@ -9,6 +9,8 @@ export interface UserSummary {
   name: string;
   email: string;
   role: string;
+  /** Profile photo. Only included by the endpoints that need it. */
+  image?: string | null;
 }
 
 export interface SprintSummary {
@@ -25,6 +27,7 @@ export interface TaskItem {
   description: string | null;
   status: TaskStatus;
   priority: TaskPriority;
+  storyPoints: number;
   assigneeId: string | null;
   assignee?: UserSummary | null;
   sprintId: string | null;

@@ -4,6 +4,7 @@ import {
   SAFE_USER_SELECT,
   errorResponse,
   getSessionUser,
+  isStoryPoints,
   isTaskPriority,
   isTaskStatus,
   optionalText,
@@ -55,6 +56,9 @@ export async function POST(request: Request) {
   const title = optionalText(body.title);
   if (!title) return errorResponse('Title is required', 400);
 
+  const storyPoints = body.storyPoints ?? 1;
+  if (!isStoryPoints(storyPoints)) return errorResponse('Invalid story points', 400);
+
   const sprintId = optionalText(body.sprintId);
   const assigneeId = optionalText(body.assigneeId);
 
@@ -81,6 +85,7 @@ export async function POST(request: Request) {
         description: optionalText(body.description),
         priority: isTaskPriority(body.priority) ? body.priority : 'Medium',
         status: isTaskStatus(body.status) ? body.status : 'TO_DO',
+        storyPoints,
         sprintId,
         assigneeId,
       },

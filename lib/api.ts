@@ -5,6 +5,7 @@ import type { SprintStatus, TaskPriority, TaskStatus } from '@/types/devflow';
 const TASK_STATUSES: readonly TaskStatus[] = ['TO_DO', 'IN_PROGRESS', 'UNDER_REVIEW', 'DONE'];
 const TASK_PRIORITIES: readonly TaskPriority[] = ['High', 'Medium', 'Low'];
 const SPRINT_STATUSES: readonly SprintStatus[] = ['Planned', 'Active', 'Completed'];
+const STORY_POINTS: readonly number[] = [1, 2, 3, 5, 8, 13];
 
 /** User fields that are safe to send to the browser (never passwordHash). */
 export const SAFE_USER_SELECT = {
@@ -24,6 +25,10 @@ export function isTaskPriority(value: unknown): value is TaskPriority {
 
 export function isSprintStatus(value: unknown): value is SprintStatus {
   return SPRINT_STATUSES.some((status) => status === value);
+}
+
+export function isStoryPoints(value: unknown): value is number {
+  return STORY_POINTS.some((points) => points === value);
 }
 
 export function errorResponse(message: string, status: number) {
