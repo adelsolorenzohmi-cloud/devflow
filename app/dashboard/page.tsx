@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import SprintFormModal from '@/components/dashboard/SprintFormModal';
+import VelocityChart from '@/components/dashboard/VelocityChart';
 import Alert from '@/components/ui/Alert';
 import Badge, { type BadgeTone } from '@/components/ui/Badge';
 import Button, { buttonClasses } from '@/components/ui/Button';
@@ -11,6 +12,7 @@ import EmptyState from '@/components/ui/EmptyState';
 import PageHeader from '@/components/ui/PageHeader';
 import { apiRequest, formatDate, getDaysRemaining, getErrorMessage } from '@/lib/client';
 import type { SprintWithTasks } from '@/types/devflow';
+
 
 const STATUS_TONES: Record<string, BadgeTone> = {
   Planned: 'slate',
@@ -151,6 +153,12 @@ export default function DashboardPage() {
             className="mt-2 h-3 w-full accent-blue-700"
           />
         </Card>
+      ) : null}
+
+      {!loading ? (
+        <div className="mb-6">
+          <VelocityChart sprints={sprints} />
+        </div>
       ) : null}
 
       <section aria-labelledby="all-sprints-heading">
