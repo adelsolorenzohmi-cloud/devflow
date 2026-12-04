@@ -9,6 +9,7 @@ const SIDEBAR_ITEMS = [
   { href: '/dashboard', label: 'Overview' },
   { href: '/dashboard/board', label: 'Kanban Board' },
   { href: '/dashboard/team', label: 'Team' },
+  { href: '/dashboard/settings', label: 'Settings' },
 ];
 
 export default function Sidebar() {
