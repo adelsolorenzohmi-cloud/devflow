@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { PROFILE_UPDATED_EVENT } from '@/components/common/UserAvatar';
 import Alert from '@/components/ui/Alert';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
@@ -82,6 +83,7 @@ export default function SettingsPage() {
       setProfile(data);
       setName(data.name);
       setNotice({ variant: 'success', message });
+      window.dispatchEvent(new Event(PROFILE_UPDATED_EVENT));
     } catch (error) {
       setNotice({ variant: 'error', message: getErrorMessage(error) });
     } finally {
