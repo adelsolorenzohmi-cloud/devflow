@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 import Button, { buttonClasses } from '@/components/ui/Button';
+import UserAvatar from '@/components/common/UserAvatar';
 
 interface NavItem {
   href: string;
@@ -66,9 +67,15 @@ export default function Navbar() {
             <span className="h-8 w-20 animate-pulse rounded-lg bg-slate-100" aria-hidden="true" />
           ) : isAuthenticated ? (
             <>
-              <span className="hidden max-w-40 truncate text-sm font-medium text-slate-700 sm:inline">
-                {session?.user?.name ?? session?.user?.email}
-              </span>
+              <Link href="/dashboard/settings" className="flex items-center gap-2">
+                <UserAvatar
+                  userId={session?.user?.id ?? ''}
+                  name={session?.user?.name ?? session?.user?.email ?? 'User'}
+                />
+                <span className="sr-only max-w-40 truncate text-sm font-medium text-slate-700 sm:not-sr-only">
+                  {session?.user?.name ?? session?.user?.email}
+                </span>
+              </Link>
               <Button
                 variant="secondary"
                 size="sm"
