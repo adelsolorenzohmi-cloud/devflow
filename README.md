@@ -11,11 +11,11 @@ DevFlow is a full-stack sprint and task management app for student teams and sma
 - Adelso Tzep (Team Leader)
 - Masango Dewheretsoko
 
-[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://devflow-nine-gamma.vercel.app)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/adelsolorenzohmi-cloud/devflow)
-[![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![Auth.js](https://img.shields.io/badge/Auth.js-Protected-4A5568?style=for-the-badge)](https://authjs.dev/)
+[![Live App - Vercel](https://img.shields.io/badge/LIVE%20APP-VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://devflow-nine-gamma.vercel.app)
+[![GitHub Repository](https://img.shields.io/badge/GITHUB-REPOSITORY-1D4ED8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/adelsolorenzohmi-cloud/devflow)
+[![Next.js App Router](https://img.shields.io/badge/NEXT.JS-APP%20ROUTER-0F172A?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://devflow-nine-gamma.vercel.app)
+[![Prisma PostgreSQL](https://img.shields.io/badge/PRISMA-POSTGRESQL-0F766E?style=for-the-badge&logo=postgresql&logoColor=white)](https://devflow-nine-gamma.vercel.app)
+[![Auth.js Protected](https://img.shields.io/badge/AUTH.JS-PROTECTED-9F1239?style=for-the-badge&logo=shield&logoColor=white)](https://devflow-nine-gamma.vercel.app)
 
 ## Features
 
