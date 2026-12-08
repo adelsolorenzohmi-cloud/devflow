@@ -140,7 +140,7 @@ export default function SettingsPage() {
             ) : (
               <span
                 aria-hidden="true"
-                className="flex h-20 w-20 items-center justify-center rounded-full bg-blue-700 text-2xl font-bold text-white"
+                className="flex h-20 w-20 items-center justify-center rounded-full bg-blue-900 text-2xl font-bold text-white"
               >
                 {profile.name.charAt(0).toUpperCase()}
               </span>
