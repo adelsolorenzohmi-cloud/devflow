@@ -7,9 +7,9 @@ const BASE_CLASSES =
   'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-700 text-white shadow-sm hover:bg-blue-800',
+  primary: 'bg-blue-800 text-white shadow-sm hover:bg-blue-900',
   secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-  danger: 'bg-rose-700 text-white shadow-sm hover:bg-rose-800',
+  danger: 'bg-rose-800 text-white shadow-sm hover:bg-rose-900',
   ghost: 'text-slate-700 hover:bg-slate-100',
 };
 
