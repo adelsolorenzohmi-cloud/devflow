@@ -31,7 +31,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-sm font-bold text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-800 text-sm font-bold text-white"
           >
             DF
           </span>
