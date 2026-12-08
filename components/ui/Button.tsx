@@ -9,7 +9,7 @@ const BASE_CLASSES =
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: 'bg-blue-700 text-white shadow-sm hover:bg-blue-800',
   secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
-  danger: 'bg-rose-700 text-white shadow-sm hover:bg-rose-800',
+  danger: 'bg-rose-900 text-white shadow-sm hover:bg-rose-950',
   ghost: 'text-slate-700 hover:bg-slate-100',
 };
 
